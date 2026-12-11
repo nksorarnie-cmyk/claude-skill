@@ -1,0 +1,20 @@
+# 設計與文案創意 Skills
+
+安裝日期：2026-12-11。Claude Code 在此 repo 內啟動時會自動載入 `.claude/skills/` 下的 skill。
+
+## 設計類
+| Skill | 來源 | 用途 |
+|---|---|---|
+| frontend-design / canvas-design / theme-factory / algorithmic-art | anthropics/skills（官方） | 前端介面設計、海報與視覺藝術、主題配色、生成式藝術 |
+| huashu-design | alchaincyf/huashu-design | 中文設計：網頁、App 原型、小紅書圖文、PPTX、動畫、信息圖 |
+| ui-ux-pro-max / design / design-system / brand / banner-design / ui-styling / slides | nextlevelbuilder/ui-ux-pro-max-skill | UI/UX、設計系統、品牌、橫幅、簡報 |
+
+## 文案類
+| Skill | 來源 | 用途 |
+|---|---|---|
+| humanizer-zh | op7418/Humanizer-zh | 中文文案去 AI 味 |
+| humanizer | blader/humanizer | 英文文案去 AI 味 |
+| xhs-visual-director | ziguishian/xhs-visual-director-skill | 小紅書圖文視覺與發布文案 |
+| copywriting / copy-editing / ad-creative / social / emails / marketing-psychology / marketing-ideas / product-marketing | coreyhaines31/marketingskills | 行銷文案、廣告、社群、Email、行銷心理學 |
+
+授權請見各 skill 目錄內的 LICENSE 或原 repo。
