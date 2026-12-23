@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>IG 4:5 – Slow Morning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#f4ead9; --cream-dim:rgba(244,234,217,.72); --accent:#d9a066; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:#1a1a1a; }
+  .card { position:relative; width:1080px; height:1350px; background:url("latte.jpg") center/cover no-repeat; font-family:"Noto Serif TC",serif; color:var(--cream); }
+  .card::after { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(14,20,17,.55) 100%); }
+  .top { position:absolute; z-index:2; top:64px; left:72px; right:72px; display:flex; justify-content:space-between; align-items:baseline; font-family:"Cormorant Garamond",serif; font-size:30px; letter-spacing:.28em; text-transform:uppercase; }
+  .top .no { font-style:italic; color:var(--accent); letter-spacing:.12em; }
+  .bottom { position:absolute; z-index:2; left:72px; right:72px; bottom:56px; }
+  .rule { width:64px; height:3px; background:var(--accent); margin-bottom:28px; }
+  h1 { font-weight:700; font-size:70px; line-height:1.28; letter-spacing:.04em; }
+  p.sub { margin-top:22px; font-weight:500; font-size:30px; letter-spacing:.14em; color:var(--cream-dim); }
+  .credit { margin-top:30px; font-family:"Cormorant Garamond",serif; font-size:20px; letter-spacing:.1em; color:rgba(244,234,217,.5); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top"><span>Slow Morning</span><span class="no">No. 01</span></div>
+  <div class="bottom">
+    <div class="rule"></div>
+    <h1>先喝一口咖啡，<br>再開始這一天。</h1>
+    <p class="sub">給自己 10 分鐘，慢慢醒來。</p>
+    <div class="credit">Photo by Haberdoedas on Unsplash</div>
+  </div>
+</div>
+</body>
+</html>
