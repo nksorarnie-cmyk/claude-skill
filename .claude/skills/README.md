@@ -5,6 +5,8 @@
 ## 設計類
 | Skill | 來源 | 用途 |
 |---|---|---|
+| impeccable | pbakaus/impeccable | 前端設計、評審、打磨、動效（Apache 2.0） |
+| web-design-guidelines | vercel-labs/agent-skills | 依 Web Interface Guidelines 審查 UI 程式碼與無障礙 |
 | frontend-design / canvas-design / theme-factory / algorithmic-art | anthropics/skills（官方） | 前端介面設計、海報與視覺藝術、主題配色、生成式藝術 |
 | huashu-design | alchaincyf/huashu-design | 中文設計：網頁、App 原型、小紅書圖文、PPTX、動畫、信息圖 |
 | ui-ux-pro-max / design / design-system / brand / banner-design / ui-styling / slides | nextlevelbuilder/ui-ux-pro-max-skill | UI/UX、設計系統、品牌、橫幅、簡報 |
