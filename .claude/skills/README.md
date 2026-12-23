@@ -16,6 +16,7 @@
 |---|---|---|
 | ecommerce-visual-copywriting | feichanggege/ecommerce-visual-copywriting-skill（MIT） | 電商主圖、詳情頁、圖內文案與生圖 Prompt、合規審查 |
 | lieflat-less-ai-tone | larashero3-dotcom/lieflat-less-ai-tone（CC BY-NC 4.0，**僅限非商業**） | 中文去 AI 味：先檢測報告，再改寫與複測 |
+| chinese-copywriting-guidelines | sparanoid/chinese-copywriting-guidelines（MIT，SKILL.md 為自行撰寫的入口） | 中文排版：中英文空格、全半形標點、專有名詞大小寫 |
 | humanizer-zh | op7418/Humanizer-zh | 中文文案去 AI 味 |
 | humanizer | blader/humanizer | 英文文案去 AI 味 |
 | xhs-visual-director | ziguishian/xhs-visual-director-skill | 小紅書圖文視覺與發布文案 |
