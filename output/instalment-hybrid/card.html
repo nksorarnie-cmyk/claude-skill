@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Instalment card – hybrid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --olive:#2a2919; --cream:#f2ead8; --cream-dim:#d2c9b2; --tan:#c9a37a;
+    --b24:#8c5b36; --b12:#b98a5b; --b6:#d4ad80; --b3:#ead3b0; --ink:#1d1c12;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:var(--olive)}
+  body{font-family:"Figtree",sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+  .card{position:relative;overflow:hidden;background:var(--olive)}
+  .logo{font-weight:700;letter-spacing:.02em;font-size:32px}
+  .photo{display:block;width:100%;height:100%;object-fit:cover}
+  h1{font-weight:300;letter-spacing:-.02em;line-height:1.05}
+  .from{color:var(--cream-dim);font-weight:500}
+  .hero{display:flex;align-items:baseline;gap:14px;line-height:1}
+  .hero .rm{font-weight:700;letter-spacing:-.03em}
+  .hero .per{font-weight:500;color:var(--cream-dim)}
+  .tag{color:var(--cream-dim);font-weight:500}
+  .ladder{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;align-items:center;gap:18px;border-radius:0 999px 999px 0;padding:0 32px 0 28px;color:var(--ink)}
+  .row .m{font-weight:600;white-space:nowrap}
+  .row .b{font-weight:500;flex:1;white-space:nowrap;opacity:.9}
+  .row .p{font-weight:700;margin-left:auto;white-space:nowrap}
+  .row.r24{background:var(--b24);color:var(--cream)}
+  .row.r12{background:var(--b12)}
+  .row.r6{background:var(--b6)}
+  .row.r3{background:var(--b3)}
+  .note{color:var(--cream-dim);font-weight:500}
+
+  /* ===== 4:5 · 1080x1350 ===== */
+  .f45{width:1080px;height:1350px}
+  .f45 .head{height:104px;padding:0 72px;display:flex;align-items:center}
+  .f45 .ph{height:420px}
+  .f45 .body{position:absolute;left:0;right:0;top:524px;bottom:0;padding:48px 72px 0}
+  .f45 h1{font-size:84px}
+  .f45 .from{font-size:32px;margin-top:6px}
+  .f45 .hero{margin-top:34px}
+  .f45 .hero .rm{font-size:150px}
+  .f45 .hero .per{font-size:40px}
+  .f45 .tag{font-size:28px;margin-top:6px}
+  .f45 .ladder{margin-top:32px;width:936px}
+  .f45 .row{height:62px}
+  .f45 .row .m{font-size:28px}
+  .f45 .row .b{font-size:24px}
+  .f45 .row .p{font-size:36px}
+  .f45 .note{position:absolute;left:72px;bottom:40px;font-size:24px}
+
+  /* ===== 16:10 · 1600x1000 ===== */
+  .f1610{width:1600px;height:1000px;display:flex}
+  .f1610 .ph{width:640px;height:1000px;flex:none}
+  .f1610 .body{position:relative;flex:1;padding:56px 64px 0 64px}
+  .f1610 .logo{font-size:32px}
+  .f1610 h1{font-size:84px;margin-top:44px}
+  .f1610 .from{font-size:32px;margin-top:6px}
+  .f1610 .hero{margin-top:30px}
+  .f1610 .hero .rm{font-size:150px}
+  .f1610 .hero .per{font-size:40px}
+  .f1610 .tag{font-size:28px;margin-top:6px}
+  .f1610 .ladder{margin-top:34px;width:832px}
+  .f1610 .row{height:68px}
+  .f1610 .row .m{font-size:28px}
+  .f1610 .row .b{font-size:24px}
+  .f1610 .row .p{font-size:36px}
+  .f1610 .note{position:absolute;left:64px;bottom:36px;font-size:24px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const PRODUCTS = {
+  static:  {name:'Meja Static',   from:'RM1,349', p:['RM38','RM57','RM113','RM225','RM450']},
+  neo:     {name:'Meja Neo',      from:'RM1,999', p:['RM53','RM80','RM159','RM317','RM634']},
+  balak:   {name:'Balak Meja',    from:'RM2,299', p:['RM63','RM95','RM191','RM383','RM766']},
+  soulneo: {name:'Meja Soul Neo', from:'RM2,899', p:['RM77','RM115','RM230','RM460','RM919']},
+  soul:    {name:'Meja Soul',     from:'RM3,199', p:['RM85','RM127','RM254','RM507','RM1,014']},
+  stova:   {name:'Meja Stova',    from:'RM3,799', p:['RM101','RM151','RM301','RM602','RM1,204']}
+};
+// bank names come from the instalment-plans slide; the 6-month row is inferred from "up to 12 months"
+const ROWS = [
+  {cls:'r24', m:'24 months', b:'RHB · Alliance Bank · UOB'},
+  {cls:'r12', m:'12 months', b:'HSBC · Standard Chartered · Affin Bank'},
+  {cls:'r6',  m:'6 months',  b:'HSBC · Standard Chartered · Affin Bank'},
+  {cls:'r3',  m:'3 months',  b:'Atome'}
+];
+const q = new URLSearchParams(location.search);
+const slug = q.get('p') || 'static', fmt = q.get('f') || '45';
+const d = PRODUCTS[slug];
+const widths = [100,98,96,94];
+const ladder = ROWS.map((r,i)=>`<div class="row ${r.cls}" style="width:${widths[i]}%"><span class="m">${r.m}</span><span class="b">${r.b}</span><span class="p">${d.p[i+1]}</span></div>`).join('');
+const photoSrc = `photos/${slug}.jpg`;
+const fallback = fmt==='45' ? 'placeholder-wide.jpg' : 'placeholder-tall.jpg';
+const img = `<img class="photo" src="${photoSrc}" onerror="this.onerror=null;this.src='${fallback}'" alt="">`;
+const info = `
+  <h1>${d.name}</h1>
+  <div class="from">From ${d.from}</div>
+  <div class="hero"><span class="rm">${d.p[0]}</span><span class="per">/month</span></div>
+  <div class="tag">36 months · AmBank only</div>
+  <div class="ladder">${ladder}</div>
+  <div class="note">Selected purchases and plans only. T&amp;Cs apply.</div>`;
+document.getElementById('root').innerHTML = fmt==='45'
+  ? `<div class="card f45"><div class="head"><span class="logo">BALAK's</span></div><div class="ph">${img}</div><div class="body">${info}</div></div>`
+  : `<div class="card f1610"><div class="ph">${img}</div><div class="body"><span class="logo">BALAK's</span>${info}</div></div>`;
+</script>
+</body>
+</html>
