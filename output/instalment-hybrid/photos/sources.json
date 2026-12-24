@@ -1,0 +1,38 @@
+{
+ "stova": {
+  "product": "BALAK's Meja Stova",
+  "handle": "balaks-meja-stova",
+  "url": "https://balaks.com.my/products/balaks-meja-stova",
+  "image": "https://balaks.com.my/cdn/shop/files/StovaCover.jpg"
+ },
+ "soul": {
+  "product": "BALAK's Meja Soul",
+  "handle": "balaks-meja-soul",
+  "url": "https://balaks.com.my/products/balaks-meja-soul",
+  "image": "https://balaks.com.my/cdn/shop/files/CoverImage.jpg"
+ },
+ "balak": {
+  "product": "BALAK's Meja",
+  "handle": "balaks-meja",
+  "url": "https://balaks.com.my/products/balaks-meja",
+  "image": "https://balaks.com.my/cdn/shop/files/CoverMejaCharcoalOak.png"
+ },
+ "soulneo": {
+  "product": "BALAK's Meja Soul Neo",
+  "handle": "balaks-meja-soul-neo",
+  "url": "https://balaks.com.my/products/balaks-meja-soul-neo",
+  "image": "https://balaks.com.my/cdn/shop/files/Cover_e1b79d37-e7b0-4811-a6e6-2fc5115a7000.jpg"
+ },
+ "neo": {
+  "product": "BALAK's Meja Neo",
+  "handle": "balaks-meja-neo",
+  "url": "https://balaks.com.my/products/balaks-meja-neo",
+  "image": "https://balaks.com.my/cdn/shop/files/Cover.jpg"
+ },
+ "static": {
+  "product": "Meja Static",
+  "handle": "meja-static",
+  "url": "https://balaks.com.my/products/meja-static",
+  "image": "https://balaks.com.my/cdn/shop/files/1_cover_fff27313-86f0-4c67-a28d-37061a96e456.png"
+ }
+}
