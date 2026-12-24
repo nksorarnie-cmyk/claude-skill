@@ -1,6 +1,7 @@
 # Instalment hybrid cards
 
-6 款產品 × 2 種尺寸（4:5 為 1080×1350，16:10 為 1600×1000），資料與版型都在 `card.html`。
+封面、分期方案頁、6 款產品頁，各有兩種尺寸（4:5 為 1080×1350，16:10 為 1600×1000），資料與版型都在 `card.html`。
+封面和分期方案頁用程式生成的年輪圖形，不需要照片；分期方案頁的四個色點對應產品頁色帶的顏色。
 
 ## 換成正式產品圖
 把圖放進 `photos/`，檔名用款式代碼，重新匯出即可：
@@ -12,7 +13,7 @@
 ## 匯出
 ```bash
 NODE_PATH=$(npm root -g) node export.js "$PWD"          # 全部
-NODE_PATH=$(npm root -g) node export.js "$PWD" static   # 單一款式
+NODE_PATH=$(npm root -g) node export.js "$PWD" static   # 單一款式（也可填 cover、plans）
 ```
 輸出在 `export/`。
 
