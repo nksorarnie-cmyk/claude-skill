@@ -2,148 +2,77 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Instalment card – hybrid</title>
+<title>Instalment cards – 4:5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --olive:#2a2919; --cream:#f2ead8; --cream-dim:#d2c9b2; --tan:#c9a37a;
+    --olive:#2a2919; --cream:#f2ead8; --cream-dim:#d2c9b2;
     --b24:#8c5b36; --b12:#b98a5b; --b6:#d4ad80; --b3:#ead3b0; --ink:#1d1c12;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{background:var(--olive)}
   body{font-family:"Figtree",sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-  .card{position:relative;overflow:hidden;background:var(--olive)}
-  .logo{font-weight:700;letter-spacing:.02em;font-size:32px}
-  .photo{display:block;width:100%;height:100%;object-fit:cover}
-  h1{font-weight:300;letter-spacing:-.02em;line-height:1.05}
-  .from{color:var(--cream-dim);font-weight:500}
-  .hero{display:flex;align-items:baseline;gap:14px;line-height:1}
-  .hero .rm{font-weight:700;letter-spacing:-.03em}
-  .hero .per{font-weight:500;color:var(--cream-dim)}
-  .tag{color:var(--cream-dim);font-weight:500}
-  .ladder{display:flex;flex-direction:column;gap:8px}
-  .row{display:flex;align-items:center;gap:18px;border-radius:0 999px 999px 0;padding:0 32px 0 28px;color:var(--ink)}
-  .row .m{font-weight:600;white-space:nowrap}
-  .row .b{font-weight:500;flex:1;white-space:nowrap;opacity:.9}
-  .row .p{font-weight:700;margin-left:auto;white-space:nowrap}
-  .row.r24{background:var(--b24);color:var(--cream)}
-  .row.r12{background:var(--b12)}
-  .row.r6{background:var(--b6)}
-  .row.r3{background:var(--b3)}
-  .note{color:var(--cream-dim);font-weight:500}
-
-  /* ===== 4:5 · 1080x1350 ===== */
-  .f45{width:1080px;height:1350px}
-  .f45 .head{height:104px;padding:0 72px;display:flex;align-items:center}
-  .f45 .ph{height:420px}
-  .f45 .body{position:absolute;left:0;right:0;top:524px;bottom:0;padding:48px 72px 0}
-  .f45 h1{font-size:84px}
-  .f45 .from{font-size:32px;margin-top:6px}
-  .f45 .hero{margin-top:34px}
-  .f45 .hero .rm{font-size:150px}
-  .f45 .hero .per{font-size:40px}
-  .f45 .tag{font-size:28px;margin-top:6px}
-  .f45 .ladder{margin-top:32px;width:936px}
-  .f45 .row{height:62px}
-  .f45 .row .m{font-size:28px}
-  .f45 .row .b{font-size:24px}
-  .f45 .row .p{font-size:36px}
-  .f45 .note{position:absolute;left:72px;bottom:40px;font-size:24px}
-
-  /* ===== 16:10 · 1600x1000 ===== */
-  .f1610{width:1600px;height:1000px;display:flex}
-  .f1610 .ph{width:640px;height:1000px;flex:none}
-  .f1610 .body{position:relative;flex:1;padding:56px 64px 0 64px}
-  .f1610 .logo{font-size:32px}
-  .f1610 h1{font-size:84px;margin-top:44px}
-  .f1610 .from{font-size:32px;margin-top:6px}
-  .f1610 .hero{margin-top:30px}
-  .f1610 .hero .rm{font-size:150px}
-  .f1610 .hero .per{font-size:40px}
-  .f1610 .tag{font-size:28px;margin-top:6px}
-  .f1610 .ladder{margin-top:34px;width:832px}
-  .f1610 .row{height:68px}
-  .f1610 .row .m{font-size:28px}
-  .f1610 .row .b{font-size:24px}
-  .f1610 .row .p{font-size:36px}
-  .f1610 .note{position:absolute;left:64px;bottom:36px;font-size:24px}
-
-  /* ===== cover & plans ===== */
+  .card{position:relative;overflow:hidden;background:var(--olive);width:1080px;height:1350px}
+  .abs{position:absolute}
+  .logo{position:absolute;left:72px;top:36px;z-index:3;font-weight:700;letter-spacing:.02em;font-size:32px}
+  .photo{position:absolute;left:0;top:0;width:100%;object-fit:cover;display:block}
   .rings{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-  .copy{position:absolute;z-index:1}
-  .cover h1.big{font-size:96px;line-height:1.04}
-  .cover .sub{color:var(--cream-dim);font-weight:500}
-  .f45.cover .logo, .f45.plans .logo{position:absolute;left:72px;top:36px;z-index:1}
-  .f45.cover .copy{left:72px;top:176px;width:936px}
-  .f45.cover .sub{font-size:32px;margin-top:36px}
-  .f45.cover .note, .f45.plans .note{position:absolute;left:72px;bottom:40px;font-size:24px;z-index:1}
-  .f1610.cover .logo, .f1610.plans .logo{position:absolute;left:72px;top:56px;z-index:1}
-  .f1610.cover .copy{left:72px;top:260px;width:860px}
-  .f1610.cover h1.big{font-size:88px}
-  .f1610.cover .sub{font-size:32px;margin-top:36px}
-  .tiers{display:flex;flex-direction:column}
-  .tier{display:flex;align-items:center;gap:28px;border-top:1px solid rgba(242,234,216,.28)}
+  .note{position:absolute;left:72px;z-index:3;font-size:24px;font-weight:500;color:var(--cream-dim)}
+
+  /* ---------- product ---------- */
+  .prod .logo{left:auto;right:72px;top:1280px;color:var(--cream);font-size:30px}
+  .prod .photo{height:610px}
+  .prod h1{position:absolute;left:72px;top:632px;z-index:3;font-weight:300;font-size:64px;letter-spacing:-.02em;line-height:1.05}
+  .prod .from{position:absolute;right:72px;top:652px;z-index:3;font-size:30px;font-weight:500;color:var(--cream-dim)}
+  .prod .hero{position:absolute;left:72px;top:728px;z-index:3}
+  .prod .hero .line{display:flex;align-items:baseline;gap:12px;line-height:1}
+  .prod .hero .rm{font-size:104px;font-weight:700;letter-spacing:-.03em}
+  .prod .hero .per{font-size:36px;font-weight:500;color:var(--cream-dim)}
+  .prod .hero .tag{font-size:28px;font-weight:500;color:var(--cream-dim);margin-top:4px}
+  .pill{position:absolute;left:72px;width:560px;height:82px;z-index:3;border-radius:41px;padding:0 30px;display:flex;flex-direction:column;justify-content:center;color:var(--ink)}
+  .pill .l1{display:flex;justify-content:space-between;align-items:baseline}
+  .pill .m{font-size:28px;font-weight:600}
+  .pill .p{font-size:34px;font-weight:700}
+  .pill .l2{font-size:24px;font-weight:500;margin-top:-1px;white-space:nowrap}
+  .pill.r24{background:var(--b24);color:var(--cream)}
+  .pill.r12{background:var(--b12)} .pill.r6{background:var(--b6)} .pill.r3{background:var(--b3)}
+
+  /* ---------- cover ---------- */
+  .cover .photo{height:1350px;object-position:100% 50%}
+  .cover .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(24,20,10,.72) 0%,rgba(24,20,10,.5) 30%,rgba(24,20,10,0) 56%)}
+  .cover .logo{color:var(--cream)}
+  .cover .copy{position:absolute;left:72px;top:150px;width:936px;z-index:3}
+  .cover h1{font-weight:300;font-size:96px;line-height:1.04;letter-spacing:-.02em}
+  .cover .sub{font-size:32px;font-weight:500;color:var(--cream);margin-top:34px;opacity:.92}
+
+  /* ---------- plans ---------- */
+  .plans h1{position:absolute;left:72px;top:176px;z-index:3;font-weight:300;font-size:84px;letter-spacing:-.02em;line-height:1.05}
+  .tiers{position:absolute;left:72px;top:736px;width:936px;z-index:3;display:flex;flex-direction:column}
+  .tier{display:flex;align-items:center;gap:28px;height:122px;border-top:1px solid rgba(242,234,216,.28)}
   .tier:last-child{border-bottom:1px solid rgba(242,234,216,.28)}
   .tier .dot{flex:none;width:28px;height:28px;border-radius:50%}
   .tier .lab{font-size:26px;font-weight:500;color:var(--cream-dim)}
   .tier .bk{font-size:40px;font-weight:600;line-height:1.15;margin-top:2px}
-  .plans h1{font-size:84px}
-  .f45.plans h1{position:absolute;left:72px;top:176px;z-index:1}
-  .f45.plans .tiers{position:absolute;left:72px;top:736px;width:936px;z-index:1}
-  .f45.plans .tier{height:122px}
-  .f1610.plans .copy{left:760px;top:56px;width:776px}
-  .f1610.plans h1{margin-top:60px}
-  .f1610.plans .tiers{margin-top:56px;width:776px}
-  .f1610.plans .tier{height:130px}
-  .f1610.plans .note{position:absolute;left:760px;bottom:36px;font-size:24px}
-
-  /* ===== product pages with real photos (override) ===== */
-  .prod .photo{object-fit:cover}
-  .prod.f45 .logo{position:absolute;left:72px;top:36px;color:var(--olive);z-index:2}
-  .prod.f45 .ph{height:650px}
-  .prod.f45 .body{top:650px;padding:34px 72px 0}
-  .prod.f45 h1{font-size:72px}
-  .prod.f45 .from{font-size:30px;margin-top:4px}
-  .prod.f45 .hero{margin-top:18px}
-  .prod.f45 .hero .rm{font-size:130px}
-  .prod.f45 .tag{font-size:28px;margin-top:4px}
-  .prod.f45 .ladder{margin-top:22px;gap:8px}
-  .prod.f45 .row{height:58px}
-  .prod.f45 .row .p{font-size:34px}
-  .prod.f45 .note{bottom:30px}
-  .prod.f1610 .ph{width:960px}
-  .prod.f1610 .body{padding:48px 48px 0 56px}
-  .prod.f1610 h1{font-size:72px;margin-top:26px}
-  .prod.f1610 .from{font-size:30px;margin-top:4px}
-  .prod.f1610 .hero{margin-top:16px;gap:12px}
-  .prod.f1610 .hero .rm{font-size:120px}
-  .prod.f1610 .hero .per{font-size:36px}
-  .prod.f1610 .tag{font-size:28px;margin-top:4px}
-  .prod.f1610 .ladder{margin-top:22px;width:536px;gap:8px}
-  .prod.f1610 .row{height:88px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"m p" "b b";align-content:center;row-gap:0;column-gap:12px;padding:0 28px 0 24px;border-radius:0 44px 44px 0}
-  .prod.f1610 .row .m{grid-area:m;font-size:28px}
-  .prod.f1610 .row .p{grid-area:p;font-size:34px;margin-left:0;text-align:right}
-  .prod.f1610 .row .b{grid-area:b;font-size:24px;margin-top:-2px;flex:none}
-  .prod.f1610 .note{left:56px;bottom:30px}
 </style>
 </head>
 <body>
 <div id="root"></div>
 <script>
 const PRODUCTS = {
-  static:  {name:'Meja Static',   from:'RM1,349', p:['RM38','RM57','RM113','RM225','RM450']},
-  neo:     {name:'Meja Neo',      from:'RM1,999', p:['RM53','RM80','RM159','RM317','RM634']},
-  balak:   {name:'Balak Meja',    from:'RM2,299', p:['RM63','RM95','RM191','RM383','RM766']},
-  soulneo: {name:'Meja Soul Neo', from:'RM2,899', p:['RM77','RM115','RM230','RM460','RM919']},
-  soul:    {name:'Meja Soul',     from:'RM3,199', p:['RM85','RM127','RM254','RM507','RM1,014']},
-  stova:   {name:'Meja Stova',    from:'RM3,799', p:['RM101','RM151','RM301','RM602','RM1,204']}
+  static:  {name:'Meja Static',   from:'RM1,349', p:['RM38','RM57','RM113','RM225','RM450'],   pos:66},
+  neo:     {name:'Meja Neo',      from:'RM1,999', p:['RM53','RM80','RM159','RM317','RM634'],   pos:77},
+  balak:   {name:'Balak Meja',    from:'RM2,299', p:['RM63','RM95','RM191','RM383','RM766'],   pos:68},
+  soulneo: {name:'Meja Soul Neo', from:'RM2,899', p:['RM77','RM115','RM230','RM460','RM919'], pos:79},
+  soul:    {name:'Meja Soul',     from:'RM3,199', p:['RM85','RM127','RM254','RM507','RM1,014'],pos:77},
+  stova:   {name:'Meja Stova',    from:'RM3,799', p:['RM101','RM151','RM301','RM602','RM1,204'],pos:73}
 };
+// bank names come from the instalment-plans slide; the 6-month row is inferred from "up to 12 months"
 const ROWS = [
-  {cls:'r24', m:'24 months', b:'RHB · Alliance Bank · UOB'},
-  {cls:'r12', m:'12 months', b:'HSBC · Standard Chartered · Affin Bank'},
-  {cls:'r6',  m:'6 months',  b:'HSBC · Standard Chartered · Affin Bank'},
-  {cls:'r3',  m:'3 months',  b:'Atome'}
+  {cls:'r24', m:'24 months', b:'RHB · Alliance Bank · UOB',               col:'#8c5b36'},
+  {cls:'r12', m:'12 months', b:'HSBC · Standard Chartered · Affin Bank',  col:'#b98a5b'},
+  {cls:'r6',  m:'6 months',  b:'HSBC · Standard Chartered · Affin Bank',  col:'#d4ad80'},
+  {cls:'r3',  m:'3 months',  b:'Atome',                                   col:'#ead3b0'}
 ];
 const TIERS = [
   {lab:'Up to 3 months',  bk:'Atome',                                   col:'#ead3b0', ring:7},
@@ -152,7 +81,8 @@ const TIERS = [
   {lab:'Up to 36 months', bk:'AmBank',                                  col:'#f2ead8', ring:30}
 ];
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-// irregular growth rings: shared phases keep rings coherent, amplitude grows outward
+
+// full organic rings (cover-free pages)
 function rings({w,h,cx,cy,rMax,n=31,hi={},seed=11,alpha=.3}){
   const R=rng(seed), ph=[R()*6.28,R()*6.28,R()*6.28,R()*6.28];
   let widths=[],sum=0; for(let i=0;i<n;i++){const v=.55+R()*.9; widths.push(v); sum+=v}
@@ -171,36 +101,51 @@ function rings({w,h,cx,cy,rMax,n=31,hi={},seed=11,alpha=.3}){
     cr+=`<path d="M${cx} ${cy}L${(cx+l*Math.cos(t)).toFixed(1)} ${(cy+l*Math.sin(t)*.94).toFixed(1)}" stroke="#f2ead8" stroke-opacity=".14" stroke-width="2" fill="none"/>`}
   return `<svg class="rings" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${out.join('')}${cr}</svg>`;
 }
-const q = new URLSearchParams(location.search);
-const type = q.get('t') || 'product', slug = q.get('p') || 'static', fmt = q.get('f') || '45';
-const F = fmt==='45' ? 'f45' : 'f1610';
-const NOTE = '<div class="note">Selected purchases and plans only. T&amp;Cs apply.</div>';
-const LOGO = `<span class="logo">BALAK's</span>`;
+
+// growth rings that carry the prices: each instalment tier sits on its own ring,
+// the dot is where the ring crosses the vertical axis through the centre (a core sample)
+function priceRings({cx,cy,tiers,seed=5}){
+  const R=rng(seed), ph=[R()*6.28,R()*6.28,R()*6.28,R()*6.28];
+  const f=(r,t)=>{const a=.01+.045*(r/500);return 1+a*(.9*Math.sin(2*t+ph[0])+.6*Math.sin(3*t+ph[1])+.35*Math.sin(5*t+ph[2])+.2*Math.sin(9*t+ph[3]))};
+  const path=(r)=>{let d='';const N=240;for(let j=0;j<=N;j++){const t=j/N*Math.PI*2;d+=(j?'L':'M')+(cx+r*f(r,t)*Math.cos(t)).toFixed(1)+' '+(cy+r*f(r,t)*Math.sin(t)*.94).toFixed(1)}return d+'Z'};
+  // solve the radius whose top crossing sits exactly on the pill's centre line
+  const radii=tiers.map(t=>{let r=(cy-t.y)/.94;for(let i=0;i<6;i++){r=(cy-t.y)/(.94*f(r,-Math.PI/2))}return r});
+  const sorted=[...radii].sort((a,b)=>a-b);
+  const deco=[]; const pts=[0,...sorted];
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],k=i===1?3:3;for(let s=1;s<=k;s++)deco.push(a+(b-a)*s/(k+1))}
+  deco.push(sorted[sorted.length-1]+24);
+  let svg=`<defs><clipPath id="up"><rect x="640" y="0" width="440" height="${cy}"/></clipPath></defs><g clip-path="url(#up)">`;
+  deco.forEach(r=>svg+=`<path d="${path(r)}" fill="none" stroke="#f2ead8" stroke-opacity=".26" stroke-width="2"/>`);
+  tiers.forEach((t,i)=>svg+=`<path d="${path(radii[i])}" fill="none" stroke="${t.col}" stroke-width="5"/>`);
+  svg+=`</g><path d="M640 ${cy}H1080" stroke="#f2ead8" stroke-opacity=".22" stroke-width="2"/>`;
+  tiers.forEach(t=>{svg+=`<path d="M${t.x0} ${t.y}H${cx}" stroke="${t.col}" stroke-width="3"/><circle cx="${cx}" cy="${t.y}" r="10" fill="${t.col}" stroke="#2a2919" stroke-width="4"/>`});
+  return `<svg class="rings" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
+}
+
+const q=new URLSearchParams(location.search);
+const type=q.get('t')||'product', slug=q.get('p')||'static';
+const NOTE=top=>`<div class="note" style="top:${top}px">Selected purchases and plans only. T&amp;Cs apply.</div>`;
+const LOGO=`<span class="logo">BALAK's</span>`;
 let html='';
 if(type==='cover'){
-  const g = fmt==='45' ? rings({w:1080,h:1350,cx:880,cy:1190,rMax:600,hi:{9:'#b98a5b',17:'#d4ad80',24:'#8c5b36'},seed:7})
-                       : rings({w:1600,h:1000,cx:1330,cy:560,rMax:560,hi:{9:'#b98a5b',17:'#d4ad80',24:'#8c5b36'},seed:7});
-  html=`<div class="card ${F} cover">${g}${LOGO}<div class="copy"><h1 class="big">The desk you want,<br>one month<br>at a time.</h1><div class="sub">Flexible instalment plans, up to 36 months.</div></div></div>`;
+  html=`<div class="card cover"><img class="photo" src="photos/cover.jpg" alt="">${'<div class="shade"></div>'}${LOGO}<div class="copy"><h1>The desk you want,<br>one month<br>at a time.</h1><div class="sub">Flexible instalment plans, up to 36 months.</div></div></div>`;
 } else if(type==='plans'){
   const hi={}; TIERS.forEach(t=>hi[t.ring]=t.col);
-  const g = fmt==='45' ? rings({w:1080,h:1350,cx:810,cy:470,rMax:205,hi,seed:3,n:31})
-                       : rings({w:1600,h:1000,cx:340,cy:500,rMax:300,hi,seed:3,n:31});
-  const tiers = `<div class="tiers">${TIERS.map(t=>`<div class="tier"><span class="dot" style="background:${t.col}"></span><div><div class="lab">${t.lab}</div><div class="bk">${t.bk}</div></div></div>`).join('')}</div>`;
-  html = fmt==='45'
-    ? `<div class="card ${F} plans">${g}${LOGO}<h1>Instalment plans</h1>${tiers}${NOTE}</div>`
-    : `<div class="card ${F} plans">${g}${LOGO}<div class="copy"><h1>Instalment plans</h1>${tiers}</div>${NOTE}</div>`;
+  const g=rings({w:1080,h:1350,cx:810,cy:470,rMax:205,hi,seed:3,n:31});
+  const tiers=`<div class="tiers">${TIERS.map(t=>`<div class="tier"><span class="dot" style="background:${t.col}"></span><div><div class="lab">${t.lab}</div><div class="bk">${t.bk}</div></div></div>`).join('')}</div>`;
+  html=`<div class="card plans">${g}${LOGO.replace('class="logo"','class="logo" style="color:#f2ead8"')}<h1>Instalment plans</h1>${tiers}${NOTE(1282)}</div>`;
 } else {
-  const d = PRODUCTS[slug];
-  const widths=[100,98,96,94];
-  const posY={static:63,neo:80,balak:63,soulneo:77,soul:80,stova:75};   // 4:5 band: keeps the whole desk in frame
-  const ladder = ROWS.map((r,i)=>`<div class="row ${r.cls}" style="width:${widths[i]}%"><span class="m">${r.m}</span><span class="b">${r.b}</span><span class="p">${d.p[i+1]}</span></div>`).join('');
-  const img = `<img class="photo" src="photos/${slug}.jpg" style="object-position:50% ${fmt==='45'?posY[slug]:50}%" alt="${d.name}">`;
-  const info = `<h1>${d.name}</h1><div class="from">From ${d.from}</div><div class="hero"><span class="rm">${d.p[0]}</span><span class="per">/month</span></div><div class="tag">36 months · AmBank only</div><div class="ladder">${ladder}</div>${NOTE}`;
-  html = fmt==='45'
-    ? `<div class="card ${F} prod">${LOGO}<div class="ph">${img}</div><div class="body">${info}</div></div>`
-    : `<div class="card ${F} prod"><div class="ph">${img}</div><div class="body">${LOGO}${info}</div></div>`;
+  const d=PRODUCTS[slug];
+  const pillTop=[874,964,1054,1144];             // 4 pills, 82px tall, 8px gap
+  const tiers=[{y:800,x0:560,col:'#f2ead8'},...ROWS.map((r,i)=>({y:pillTop[i]+41,x0:632,col:r.col}))];
+  const g=priceRings({cx:872,cy:1250,tiers});
+  const pills=ROWS.map((r,i)=>`<div class="pill ${r.cls}" style="top:${pillTop[i]}px"><div class="l1"><span class="m">${r.m}</span><span class="p">${d.p[i+1]}</span></div><div class="l2">${r.b}</div></div>`).join('');
+  html=`<div class="card prod">${g}<img class="photo" src="photos/${slug}.jpg" style="object-position:50% ${d.pos}%" alt="${d.name}">${LOGO}
+    <h1>${d.name}</h1><div class="from">From ${d.from}</div>
+    <div class="hero"><div class="line"><span class="rm">${d.p[0]}</span><span class="per">/month</span></div><div class="tag">36 months · AmBank only</div></div>
+    ${pills}${NOTE(1284)}</div>`;
 }
-document.getElementById('root').innerHTML = html;
+document.getElementById('root').innerHTML=html;
 </script>
 </body>
 </html>
